@@ -1,0 +1,12 @@
+import { Meta, Markdown } from "@storybook/addon-docs/blocks";
+import { convert, ThemeProvider, themes } from "storybook/theming";
+import * as Stories from "./Markdown.stories";
+
+import README from "../../README.md?raw";
+
+<Meta title="ReadmeWithProvider" of={Stories} />
+
+<ThemeProvider theme={convert(themes.normal)}>
+  {/* Workaround (I'm not sure how to use globals to get theme in MDX, maybe use a decorator? */}
+  <Markdown>{README}</Markdown>
+</ThemeProvider>

@@ -1,0 +1,8 @@
+import { Meta, Markdown } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Markdown.stories";
+
+import README from "../../README.md?raw";
+
+<Meta title="ReadmeWithoutProvider" of={Stories} />
+
+<Markdown>{README}</Markdown>
