@@ -10,8 +10,25 @@ Created using this guide - https://storybook.js.org/docs/get-started/frameworks/
 yarn
 ```
 
-## Run Storybook
+## Build Storybook
 
 ```sh
-yarn storybook
+yarn run build-storybook
 ```
+
+## Start the server
+
+```sh
+yarn run serve
+```
+
+## How to reproduce
+
+After running the build and starting the server, open the Storybook UI and there will be two demos, one with the error and one with the workaround fix.
+Expected error:
+
+```
+TypeError: Cannot read properties of undefined (reading 'fonts')
+```
+
+![Error Screen](assets/error_screen.png)

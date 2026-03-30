@@ -1,6 +1,6 @@
-import { Markdown as _Markdown } from "@storybook/addon-docs/blocks";
 import { useStorybookApi } from "storybook/manager-api";
 import { convert, ThemeProvider, themes } from "storybook/theming";
+import { Markdown } from "@storybook/addon-docs/blocks";
 
 export interface Props {
   children: string;
@@ -13,7 +13,7 @@ function hasProperty<T extends object, K extends PropertyKey>(
   return key in obj;
 }
 
-export const Markdown = (props: Props) => {
+export const MarkdownFixed = (props: Props) => {
   const themeName = useStorybookApi()?.getGlobals()?.theme; // not sure if this ever works within Story
   return (
     <ThemeProvider
@@ -21,7 +21,7 @@ export const Markdown = (props: Props) => {
         hasProperty(themes, themeName) ? themes[themeName] : themes.normal,
       )}
     >
-      {_Markdown(props)}
+      <Markdown {...props} />
     </ThemeProvider>
   );
 };
